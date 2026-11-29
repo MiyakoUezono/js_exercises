@@ -1,0 +1,17 @@
+1. プログラミング言語や処理系によっては、再帰呼び出しを関数の処理の末尾にする(末尾再帰)ことで、スタックオーバーフローが起こらないよう最適化できるものがある。
+   末尾再帰は何故そのような最適化ができるのか答えなさい。
+
+通常の再帰関数は,関数の中で自分自身を呼び出すため,呼び出した後処理が残っている。
+そのため呼び出しのたびに引数や途中の値、戻り先をすべて保持しておく必要があり、スタックオーバーフロー（スタックメモリの割り当て量を超える）してしまう
+末尾再帰は、自身を呼び出したあとの処理がないので、途中の計算結果を保持しておく必要がない。
+そのため、コールスタックに戻り値が上書きされていくので、スタックの使用量は一定となりオーバーフローを防げる。
+
+参照　https://zenn.dev/417yr/articles/b9cd036bf554d0
+
+2. JavaScript で末尾再帰最適化を実装している処理系を答えなさい。
+Appleの JavaScriptCore 
+
+利用できる環境があれば、実際に以下の URL を表示・実行してエラーが発生しないことを確認しなさい。
+   https://www.typescriptlang.org/play?#code/GYVwdgxgLglg9mABMAhtOAnGKA2AKMALkTBAFsAjAUwwEpEBvAWAChFlxp4kYoa8ADhjgATENGKlKNADSIIccHwyTy1Oo1bt2MYIjwKlNRAD4S9Zm23sMVKCAxIho8VADcW7QF9PNuw55lQWExaEQAKnlFMGU5QxjjAGpEAEZaDysfK1t7R0RefhS5NIys1gUwAGc4HCoAOhw4AHM8VHQsXDwUgAZe3tp01iA
+
+→v8エンジンではエラーがでた。Safari等は実行できる環境がなくエラーが発生しないことは未確認。
